@@ -9,9 +9,13 @@ import Foundation
 
 extension Task where Success == Never, Failure == Never {
 
-    public static func uncheckedSleep(seconds: TimeInterval) async {
+    public static func checkedSleep(seconds: TimeInterval) async throws {
+        try await Task.sleep(nanoseconds: UInt64(1000000000 * seconds))
+    }
+
+    public static func uncheckedSleep(seconds dt: TimeInterval) async {
         do {
-            try await Task.sleep(nanoseconds: UInt64(1000000000 * seconds))
+            try await checkedSleep(seconds: dt)
         }
         catch {
             // NOP
